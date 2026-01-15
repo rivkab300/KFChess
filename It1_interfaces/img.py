@@ -8,6 +8,12 @@ import numpy as np
 class Img:
     def __init__(self):
         self.img = None
+    
+    def clone(self) -> "Img":
+        """Create a deep copy of the Img instance."""
+        cloned_img = Img()
+        cloned_img.img = self.img.copy() if self.img is not None else None
+        return cloned_img
 
     def read(self, path: str | pathlib.Path,
              size: tuple[int, int] | None = None,
